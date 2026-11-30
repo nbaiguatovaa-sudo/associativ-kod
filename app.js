@@ -9,7 +9,7 @@
     var mx = SITE.maxStanzas;
     if (!mx) return;
     POEMS.forEach(function (p) {
-      if (!p.stanzas || p.stanzas.length <= mx) return;
+      if (!p.stanzas || p.fullStanzas || p.stanzas.length <= mx) return;
       p.stanzas = p.stanzas.slice(0, mx);
       var txt = p.stanzas.map(function (s) { return s.lines.map(function (l) { return l.text + ' ' + l.kw; }).join(' '); }).join(' ').toLowerCase();
       p.vocab = (p.vocab || []).filter(function (v) { return txt.indexOf(v.w.toLowerCase().slice(0, 4)) >= 0; });
@@ -187,7 +187,7 @@
     POEMS.forEach(function (p, i) {
       if (p.pending) return;
       var n = poemProgress(p), pct = Math.round(100 * n / TABS.length);
-      h += '<a class="pc" href="#/p/' + p.id + '"><div class="img' + (p.portrait ? ' port' : '') + '">' + (p.cover ? '<img src="' + p.cover + '" alt="" loading="lazy">' : scene(p.theme, i)) + (p.cover ? '' : '<span class="tag">' + esc(p.tag || (THEMES[p.theme] || {}).label || '') + '</span>') + '</div>' +
+      h += '<a class="pc" href="#/p/' + p.id + '"><div class="img">' + (p.cover ? '<img src="' + (p.thumb || p.cover) + '" alt="" loading="lazy">' : scene(p.theme, i)) + (p.cover ? '' : '<span class="tag">' + esc(p.tag || (THEMES[p.theme] || {}).label || '') + '</span>') + '</div>' +
         '<div class="bd"><h3 class="t">' + esc(p.title) + '</h3><div class="a">' + (p.cover && p.tag ? '<b class="gr">' + esc(p.tag) + '</b> · ' : '') + esc(p.author) + '</div><div class="pb"><i style="width:' + pct + '%"></i></div><div class="pt">' + n + ' / ' + TABS.length + ' қадам</div></div></a>';
     });
     h += '</div>';
@@ -356,7 +356,7 @@
     if (!ui) return;
     var h = '';
     if (!V.recording) {
-      h += '<p class="muted">Тыныш жерде, микрофонға жақын отырып оқыңыз. Ең ұзағы 90 секунд.</p>' +
+      h += '<p class="muted">Тыныш жерде, микрофонға жақын отырып оқыңыз. Ең ұзағы 2,5 минут.</p>' +
         '<div class="row"><button class="btn rec" data-act="rec">🎤 Жазуды бастау</button></div>';
       if (V.url) h += '<h3>Сенің жазбаң</h3><audio controls src="' + V.url + '"></audio>' + (window.Teacher && V.blob ? window.Teacher.sendCardHtml(p, V) : '');
     } else {
@@ -422,7 +422,7 @@
       V.timerId = setInterval(function () {
         var sec = (Date.now() - V.t0) / 1000, t = document.getElementById('timer');
         if (t) t.textContent = fmtT(sec);
-        if (sec >= 90) stopRec();
+        if (sec >= 150) stopRec();
       }, 250);
     }).catch(function (err) {
       cleanupStream(); V.recording = false;

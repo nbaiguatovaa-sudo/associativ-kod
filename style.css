@@ -336,3 +336,64 @@ mark.lf{background:#f6c9b8;border-radius:4px;padding:0 3px}
 .fbitem{background:#f4f0e0;border-radius:10px;padding:10px;margin:8px 0}
 .tpage h2 svg{vertical-align:-4px}
 .tpage audio,.tplay audio{width:100%}
+
+/* ---- Жаңартылған әдеби фон ---- */
+:root{
+  --bg:#f3f1e8;
+  --card:#fffdf7;
+  --line:#e2dfce;
+  --side:#19382f;
+  --side2:#285347;
+  --olive:#52745c;
+  --olive2:#7e9d77;
+  --gold:#d6ad63;
+  --sand:#e9e6d4;
+  --shadow:0 10px 30px rgba(35,57,44,.075);
+}
+body{
+  background:
+    radial-gradient(ellipse at 88% 7%, rgba(218,190,129,.22), transparent 27rem),
+    radial-gradient(ellipse at 12% 44%, rgba(166,193,165,.22), transparent 30rem),
+    linear-gradient(145deg,#f7f5ed 0%,#eef1e7 48%,#f5f0e3 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.28;
+  background-image:radial-gradient(rgba(74,101,75,.16) .7px,transparent .7px);
+  background-size:19px 19px;
+  mask-image:linear-gradient(135deg,rgba(0,0,0,.5),transparent 62%);
+}
+.side{
+  background:linear-gradient(165deg,#17362e 0%,#20473b 52%,#17352e 100%);
+  box-shadow:8px 0 32px rgba(25,50,39,.12);
+}
+.side:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:radial-gradient(ellipse at 100% 0%,#d6ad63,transparent 42%)}
+.brand .logo{box-shadow:0 5px 16px rgba(214,173,99,.28);border:1px solid rgba(255,255,255,.25)}
+.hero,.hero.poem{
+  background:linear-gradient(120deg,#17392f 0%,#315d4d 55%,#607b5d 100%);
+  box-shadow:0 18px 42px rgba(28,61,46,.2);
+  border:1px solid rgba(255,255,255,.42);
+}
+.hero:before{
+  content:"";position:absolute;inset:-30%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 20%,rgba(231,202,139,.26),transparent 35%),radial-gradient(ellipse at 62% 95%,rgba(181,210,172,.15),transparent 34%);
+}
+.hero:after{background:linear-gradient(90deg,rgba(19,48,39,.91) 0%,rgba(27,65,51,.68) 52%,rgba(27,65,51,.12) 100%)}
+.stat,.pc,.card,.how span,.empty{
+  background:rgba(255,253,247,.92);
+  border-color:rgba(220,220,203,.88);
+  backdrop-filter:blur(8px);
+}
+.stat,.pc,.card{box-shadow:0 9px 28px rgba(40,63,47,.07),0 1px 2px rgba(40,63,47,.04)}
+.pc{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.pc:hover{border-color:#b9c9ae;box-shadow:0 16px 36px rgba(40,63,47,.14)}
+.btn{background:linear-gradient(135deg,#5d8063,#3f6954);box-shadow:0 5px 14px rgba(52,91,64,.18)}
+.btn:hover{background:linear-gradient(135deg,#4c7054,#315b48)}
+.btn.gold{background:linear-gradient(135deg,#e5c57e,#c99c4d);color:#3a2d08}
+.sec-h{border-image:linear-gradient(90deg,#c5d1b6,transparent) 1}
+.code,.vocab div,.mapbox,.hist span{background:linear-gradient(145deg,#f1efdf,#e6eadb)}
+@media (max-width:860px){
+  .mbar{background:linear-gradient(100deg,#17362e,#285347);box-shadow:0 4px 18px rgba(25,50,39,.12)}
+  .hero:after{background:linear-gradient(0deg,rgba(19,48,39,.91) 0%,rgba(27,65,51,.56) 70%,rgba(27,65,51,.12) 100%)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
