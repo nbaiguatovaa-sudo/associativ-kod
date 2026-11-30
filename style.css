@@ -337,63 +337,149 @@ mark.lf{background:#f6c9b8;border-radius:4px;padding:0 3px}
 .tpage h2 svg{vertical-align:-4px}
 .tpage audio,.tplay audio{width:100%}
 
-/* ---- Жаңартылған әдеби фон ---- */
+/* ================= КӨК: жаңа дизайн ================= */
 :root{
-  --bg:#f3f1e8;
-  --card:#fffdf7;
-  --line:#e2dfce;
-  --side:#19382f;
-  --side2:#285347;
-  --olive:#52745c;
-  --olive2:#7e9d77;
-  --gold:#d6ad63;
-  --sand:#e9e6d4;
-  --shadow:0 10px 30px rgba(35,57,44,.075);
+  --side:#10265c; --side2:#1b3a7d; --side-ink:#e4ecfa;
+  --bg:#e7f0f7; --card:#ffffff; --ink:#12203f; --muted:#52627e; --line:#cbdaea;
+  --olive:#0e7f8c; --olive2:#2bb1b8; --terra:#cf4630; --gold:#f2b632; --sand:#e2edf6;
+  --green:#2c8a5a; --r:14px; --shadow:0 1px 0 rgba(16,38,92,.04);
+  --orn-gold:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2244%22%20height%3D%2222%22%20viewBox%3D%220%200%2044%2022%22%20fill%3D%22none%22%20stroke%3D%22%23f2b632%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17%2011c-2-7-11-8-12-2-1%205%206%206%207%202%20.7-2.5-2-3.5-3-2%22%2F%3E%3Cpath%20d%3D%22M27%2011c2-7%2011-8%2012-2%201%205-6%206-7%202-.7-2.5%202-3.5%203-2%22%2F%3E%3Cpath%20d%3D%22M22%205l4%206-4%206-4-6z%22%20fill%3D%22%23f2b632%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --orn-blue:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2244%22%20height%3D%2222%22%20viewBox%3D%220%200%2044%2022%22%20fill%3D%22none%22%20stroke%3D%22%232a56b0%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17%2011c-2-7-11-8-12-2-1%205%206%206%207%202%20.7-2.5-2-3.5-3-2%22%2F%3E%3Cpath%20d%3D%22M27%2011c2-7%2011-8%2012-2%201%205-6%206-7%202-.7-2.5%202-3.5%203-2%22%2F%3E%3Cpath%20d%3D%22M22%205l4%206-4%206-4-6z%22%20fill%3D%22%232a56b0%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E");
 }
-body{
-  background:
-    radial-gradient(ellipse at 88% 7%, rgba(218,190,129,.22), transparent 27rem),
-    radial-gradient(ellipse at 12% 44%, rgba(166,193,165,.22), transparent 30rem),
-    linear-gradient(145deg,#f7f5ed 0%,#eef1e7 48%,#f5f0e3 100%);
-  background-attachment:fixed;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.28;
-  background-image:radial-gradient(rgba(74,101,75,.16) .7px,transparent .7px);
-  background-size:19px 19px;
-  mask-image:linear-gradient(135deg,rgba(0,0,0,.5),transparent 62%);
-}
-.side{
-  background:linear-gradient(165deg,#17362e 0%,#20473b 52%,#17352e 100%);
-  box-shadow:8px 0 32px rgba(25,50,39,.12);
-}
-.side:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:radial-gradient(ellipse at 100% 0%,#d6ad63,transparent 42%)}
-.brand .logo{box-shadow:0 5px 16px rgba(214,173,99,.28);border:1px solid rgba(255,255,255,.25)}
-.hero,.hero.poem{
-  background:linear-gradient(120deg,#17392f 0%,#315d4d 55%,#607b5d 100%);
-  box-shadow:0 18px 42px rgba(28,61,46,.2);
-  border:1px solid rgba(255,255,255,.42);
-}
-.hero:before{
-  content:"";position:absolute;inset:-30%;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse at 78% 20%,rgba(231,202,139,.26),transparent 35%),radial-gradient(ellipse at 62% 95%,rgba(181,210,172,.15),transparent 34%);
-}
-.hero:after{background:linear-gradient(90deg,rgba(19,48,39,.91) 0%,rgba(27,65,51,.68) 52%,rgba(27,65,51,.12) 100%)}
-.stat,.pc,.card,.how span,.empty{
-  background:rgba(255,253,247,.92);
-  border-color:rgba(220,220,203,.88);
-  backdrop-filter:blur(8px);
-}
-.stat,.pc,.card{box-shadow:0 9px 28px rgba(40,63,47,.07),0 1px 2px rgba(40,63,47,.04)}
-.pc{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.pc:hover{border-color:#b9c9ae;box-shadow:0 16px 36px rgba(40,63,47,.14)}
-.btn{background:linear-gradient(135deg,#5d8063,#3f6954);box-shadow:0 5px 14px rgba(52,91,64,.18)}
-.btn:hover{background:linear-gradient(135deg,#4c7054,#315b48)}
-.btn.gold{background:linear-gradient(135deg,#e5c57e,#c99c4d);color:#3a2d08}
-.sec-h{border-image:linear-gradient(90deg,#c5d1b6,transparent) 1}
-.code,.vocab div,.mapbox,.hist span{background:linear-gradient(145deg,#f1efdf,#e6eadb)}
+body{font-variant-numeric:lining-nums}
+h1,h2,h3,.stat .n,.ltimer,.timer,.ring text{font-variant-numeric:lining-nums}
+body{background:linear-gradient(180deg,#d6e7f4 0,#e9f1f7 420px,#eef4f8 100%) fixed;font-size:16.5px;line-height:1.6}
+a{color:var(--olive)}
+h1,h2,h3{font-weight:700;letter-spacing:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ою-өрнек жолағы */
+.main::before{content:"";display:block;height:30px;background:var(--side) var(--orn-gold) repeat-x 0 4px/44px 22px}
+.mbar{border-bottom:0}
+.mbar::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:var(--side) var(--orn-gold) repeat-x 0 0/33px 16px;z-index:-1}
+.side{background:var(--side)}
+.side:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--orn-gold) repeat-x 0 0/44px 22px;opacity:.9}
+.sidefoot{margin-bottom:26px}
+.brand .logo{background:var(--gold);color:var(--side);border-radius:12px;font-size:24px;clip-path:none}
+.brand b{font-size:19px;font-weight:700}
+.side .lbl{text-transform:none;letter-spacing:0;font-size:13px;opacity:.65}
+.side .nv.on{background:var(--side2);box-shadow:inset 3px 0 0 var(--gold)}
+.side a.nv,.side button.nv{border-radius:10px}
+.sidefoot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+
+/* бас бет */
+.hero{border-radius:18px;background:var(--side);box-shadow:0 0 0 2px var(--gold),0 0 0 6px var(--side)}
+.hero{margin:34px 6px 26px}
+.hero:not(.poem):after{background:linear-gradient(90deg,rgba(10,26,70,.95) 0%,rgba(10,26,70,.8) 38%,rgba(10,26,70,.1) 72%,rgba(10,26,70,0) 100%)}
+.hero:after{background:linear-gradient(90deg,rgba(10,26,70,.9) 0%,rgba(10,26,70,.5) 50%,rgba(10,26,70,0) 100%)}
+.hero h1{font-size:50px;line-height:1.05;font-weight:700}
+.hero h1 em{font-style:normal;color:inherit;font-weight:700}
+.hero .eyebrow{text-transform:none;letter-spacing:0;font-size:16px;font-weight:500;color:var(--gold);font-family:var(--serif)}
+.hero p{font-size:17.5px}
+.btn{border-radius:12px;background:var(--olive);font-weight:600}
+.btn:hover{background:#0a6873}
+.btn.alt{color:var(--olive);border:2px solid var(--olive);background:transparent}
+.btn.alt:hover{background:var(--sand)}
+.btn.gold{background:var(--gold);color:#1d2447}
+.btn.gold:hover{background:#ffc94d}
+.btn.rec{background:var(--terra)}
+.stat{border-radius:var(--r);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:none}
+.stat .n{font-size:36px;color:var(--side)}
+.stat .ico{opacity:.9}
+.sh h2{font-size:32px}
+.how span{border-radius:10px;background:#fff}
+.pc{border-radius:var(--r);box-shadow:none;transition:border-color .15s,transform .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,38,92,.14);border-color:var(--olive2)}
+.pc .t{font-size:21px;line-height:1.2}
+.pc .bd{padding:14px 16px 16px}
+.pc .a .gr{color:var(--terra)}
+.pc .pb{background:var(--sand)}
+.pc .pb i{background:var(--olive)}
+.pc .tag{background:#fff;color:var(--side);border-radius:8px}
+.lirahome{background:var(--side);border-radius:var(--r);border:0;box-shadow:0 0 0 2px var(--gold) inset;padding:18px 22px}
+.lirahome b{font-size:22px}
+
+/* өлең беті */
+.back{color:var(--olive);font-weight:600}
+.coverhero{border-radius:16px;box-shadow:0 0 0 2px var(--gold),0 0 0 6px var(--side);margin:26px 6px 22px;background:var(--side)}
+.chips.dark a{background:var(--side);border-radius:10px;border-color:var(--side)}
+.chips.dark a:hover{background:var(--olive)}
+.sec-h{border-bottom:0;padding-bottom:14px;position:relative}
+.sec-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--orn-blue) repeat-x 0 0/26px 13px;opacity:.55}
+.sec-h .num{width:54px;height:54px;border-radius:0;background:var(--gold);color:var(--side);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-size:22px;font-weight:700}
+.sec-h h2{font-size:30px}
+.sec-h p{font-size:15.5px}
+.card{border-radius:var(--r);box-shadow:none;border:1px solid var(--line);padding:20px 22px}
+.card h2{font-size:23px;color:var(--side)}
+.card h3{font-size:19px;color:var(--side)}
+.note{background:#fff6d9;border:1px solid #efd28a;border-radius:10px}
+.warn{background:#fde7e1;border-color:#eebaad}
+.ok{background:#dcf1e6;border-color:#a7d6bd}
+.stz{text-transform:none;letter-spacing:0;font-size:16px;color:var(--olive);font-family:var(--serif);font-weight:700}
+.poem-lines li{font-size:22px;line-height:1.4;border-bottom:1px dotted var(--line)}
+.pline{font-size:24px;line-height:1.4;border-bottom:1px dotted var(--line)}
+.pline .p1,.pline .p2{color:var(--terra)}
+.pline .ar{color:var(--olive)}
+.pline .acc,.acc{text-decoration-color:var(--gold)}
+.mood{background:var(--side);border-radius:8px;font-family:var(--sans);font-size:13.5px;padding:3px 11px}
+.story{border-left:4px solid var(--gold);background:#fff7de;border-radius:0 10px 10px 0}
+.vocab div{background:var(--sand);border-radius:10px}
+.vocab b{color:var(--side);font-size:21px}
+.code{background:var(--sand);border-radius:14px;border:2px solid transparent}
+.code .k{font-size:17px}
+.code.open{background:#d9f0f1;border-color:var(--olive2)}
+.mapbox{background:var(--sand);border-radius:14px}
+.mapbox .center{background:var(--side);color:#fff;border-radius:10px}
+.flow i{color:var(--gold)}
+canvas.draw{border:2px solid var(--line);border-radius:14px}
+.colors button.on{box-shadow:0 0 0 3px var(--side)}
+.meter{background:var(--sand)}
+.meter>div{background:linear-gradient(90deg,var(--olive2),var(--gold),var(--terra))}
+.timer{color:var(--terra)}
+.bar .fg{background:var(--olive)}
+.hist span{background:var(--sand);color:var(--side)}
+.opt{border-radius:12px;border:2px solid var(--line)}
+.opt:hover{border-color:var(--olive2)}
+.opt.good{background:#dcf1e6;border-color:var(--green)}
+.opt.bad{background:#fde7e1;border-color:var(--terra)}
+.prog>div{background:var(--gold)}
+.check input{accent-color:var(--olive)}
+details summary{color:var(--olive);font-weight:500}
+.foot{color:var(--muted)}
+.nextrow .btn{border-radius:12px}
+
+/* Лира */
+.lira-hero{background:linear-gradient(135deg,#0b1d4d,#1b3a7d 62%,#0e7f8c)}
+.lira-card{border-left:5px solid var(--gold)}
+.lbubble{background:#eef5fb;border-radius:4px 16px 16px 16px}
+.ltopic.sel{border-color:var(--olive);background:#dff1f3}
+.lchip.sel{background:var(--olive);border-color:var(--olive)}
+.lgoal i{background:linear-gradient(90deg,var(--gold),var(--olive2))}
+.ltag{background:#fde0d8;color:#8d2c1a}.ltag.o{background:#fdf0c7;color:#7a5a10}
+mark.lf{background:#fcd0c5}
+
+/* мұғалім бөлімі */
+.tlock{background:var(--side);color:var(--gold);border-radius:12px;box-shadow:0 0 0 2px var(--gold),0 6px 18px rgba(16,38,92,.35)}
+.tlock span{color:#fff}
+.tin{border:1.5px solid var(--line);border-radius:10px}
+.tsend{border-top:1px dashed var(--line)}
+.titem{background:#fff;border:1px solid var(--line)}
+.fbitem{background:#eef5fb}
+
 @media (max-width:860px){
-  .mbar{background:linear-gradient(100deg,#17362e,#285347);box-shadow:0 4px 18px rgba(25,50,39,.12)}
-  .hero:after{background:linear-gradient(0deg,rgba(19,48,39,.91) 0%,rgba(27,65,51,.56) 70%,rgba(27,65,51,.12) 100%)}
+  .main::before{height:0;display:none}
+  .mbar{background:var(--side);padding-bottom:12px;margin-bottom:18px}
+  .hero{margin:22px 4px 20px;border-radius:16px}
+  .hero h1{font-size:34px}
+  .hero.poem h1{font-size:31px}
+  .hero:after,.hero:not(.poem):after{background:linear-gradient(0deg,rgba(10,26,70,.96) 0%,rgba(10,26,70,.75) 55%,rgba(10,26,70,.1) 100%)}
+  .coverhero{margin:22px 4px 18px}
+  .sec-h h2{font-size:26px}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (max-width:560px){
+  body{font-size:16px}
+  .poem-lines li{font-size:20px}
+  .pline{font-size:21px}
+  .sh h2{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

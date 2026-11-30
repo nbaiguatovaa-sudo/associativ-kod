@@ -172,7 +172,7 @@
   function renderHome() {
     var st = stats();
     var h = '<div class="wrap"><section class="hero">' + '<img class="scene brand" src="img/brand.jpg" alt="">' + '<div class="in"><div class="eyebrow">' + esc(SITE.subtitle || '') + '</div>' +
-      '<h1>Өлеңді <em>сезін.</em> Бейнеле. Есте сақта.</h1>' +
+      '<h1>Өлеңді сезін. Бейнеле. Есте сақта.</h1>' +
       '<p>Жаттамай-ақ, көріп, тыңдап, сезініп меңгер: әр өлеңде алты қадам бар.</p>' +
       '<a class="btn gold" href="#/" data-act="toPoems">Бастау →</a></div></section>';
     h += '<div class="stats">' +
