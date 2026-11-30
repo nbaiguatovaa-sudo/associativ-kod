@@ -76,12 +76,15 @@
     if (t && window.Lira) window.Lira.say(t.getAttribute('data-lirasay'));
   });
 
+  window.AK = { blob: function () { return V && V.blob; }, state: function () { return V; }, poem: function (id) { return poemById(id); }, rerender: function () { var h = (location.hash || '').split('/'), q = poemById(h[2]); if (q && V) renderVoiceState(q); } };
+
   function route() {
     stopRecordingSilently();
     if (window.Lira) window.Lira.stop();
     document.body.classList.remove('menu');
     var h = (location.hash || '#/').replace(/^#\/?/, '').split('/');
     if (h[0] === 'lira' && window.Lira) { onLira = true; app.innerHTML = shell(window.Lira.pageHtml(), null); window.Lira.init(); onLira = false; }
+    else if (h[0] === 'teacher' && window.Teacher) { app.innerHTML = shell(window.Teacher.pageShell(), null); window.Teacher.init(); }
     else if (h[0] === 'p' && poemById(h[1]) && !poemById(h[1]).pending) renderPoem(poemById(h[1]));
     else renderHome();
     window.scrollTo(0, 0);
@@ -162,7 +165,7 @@
   }
   function shell(inner, p) {
     return '<aside class="side" id="side">' + sidebar(p) + '</aside><div class="scrim" data-act="menu"></div>' +
-      '<div class="main"><div class="mbar"><button data-act="menu" aria-label="Мәзір">☰</button><b>' + esc(SITE.title || '') + '</b></div>' + inner + '</div>';
+      '<div class="main"><div class="mbar"><button data-act="menu" aria-label="Мәзір">☰</button><b>' + esc(SITE.title || '') + '</b></div>' + inner + '</div>' + (window.Teacher ? window.Teacher.lockBtn() : '');
   }
 
   /* ---------- басты бет ---------- */
@@ -342,7 +345,7 @@
     return '<div class="card"><h2>1. ' + esc(SITE.readerLabel || 'Үлгі') + '</h2>' +
       '<p class="muted">Алдымен үлгіні тыңда, сосын өз дауысыңмен оқып жаз. Платформа ырғақ, интонация, қарқын және паузаны үлгімен салыстырады.</p>' + audioBlock(p, false) + '</div>' +
       '<div class="card"><h2>2. Өз дауысыңды жаз</h2><div id="recUI"></div></div>' +
-      '<div id="resultUI"></div>' +
+      '<div id="resultUI"></div>' + (window.Teacher ? window.Teacher.fbHtml(p.id) : '') +
       '<div class="note">Платформа дауыстың <b>ырғағын, интонациясын, қарқынын және паузаларын</b> салыстырады. Сөздердің дұрыс айтылғанын немесе мәтіннің дәл жатталғанын тексермейді, ол үшін мұғалімге оқып беріңіз.</div>';
   }
 
@@ -355,13 +358,14 @@
     if (!V.recording) {
       h += '<p class="muted">Тыныш жерде, микрофонға жақын отырып оқыңыз. Ең ұзағы 90 секунд.</p>' +
         '<div class="row"><button class="btn rec" data-act="rec">🎤 Жазуды бастау</button></div>';
-      if (V.url) h += '<h3>Сенің жазбаң</h3><audio controls src="' + V.url + '"></audio>';
+      if (V.url) h += '<h3>Сенің жазбаң</h3><audio controls src="' + V.url + '"></audio>' + (window.Teacher && V.blob ? window.Teacher.sendCardHtml(p, V) : '');
     } else {
       h += '<div class="timer" id="timer">0:00</div><div class="meter"><div id="meterbar"></div></div>' +
         '<div class="row"><button class="btn" data-act="stop">⏹ Тоқтату және салыстыру</button></div>';
     }
     if (V.msg) h += '<div class="note ' + (V.msgBad ? 'warn' : '') + '">' + V.msg + '</div>';
     ui.innerHTML = h;
+    if (window.Teacher) window.Teacher.loadFb(p.id);
     var res = document.getElementById('resultUI');
     if (res) res.innerHTML = V.resultHtml || '';
     if (V.vis && document.getElementById('chartcv')) drawChart(document.getElementById('chartcv'), V.vis);
@@ -387,16 +391,17 @@
       V.msg = 'Жазу үшін сайт интернет-мекенжайы (https://) арқылы ашылуы керек. Файлды телефоннан тікелей ашсаңыз, микрофон жұмыс істемейді. Сайтты интернетке шығарыңыз (README_ОҚЫҢЫЗ файлындағы нұсқау) немесе Chrome/Safari жаңа нұсқасын қолданыңыз.'; V.msgBad = true; renderVoiceState(p); return;
     }
     var ctx = getCtx();
+    try { if (ctx && ctx.state === 'suspended') ctx.resume(); } catch (e) { /* ештеңе */ }
+    if (V.stream) cleanupStream();
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then(function (stream) {
-      V.stream = stream; V.chunks = []; V.msg = ''; V.vis = null; V.resultHtml = ''; V.discard = false;
+      V.stream = stream; V.chunks = []; V.blob = null; V.sendMsg = ''; V.msg = ''; V.vis = null; V.resultHtml = ''; V.discard = false;
       var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'], mt = '';
       for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) { mt = types[i]; break; }
       var rec = mt ? new MediaRecorder(stream, { mimeType: mt }) : new MediaRecorder(stream);
       V.rec = rec; V.mime = rec.mimeType || mt;
       rec.ondataavailable = function (e) { if (e.data && e.data.size) V.chunks.push(e.data); };
       rec.onstop = function () { onRecStop(p); };
-      rec.start();
-      if (window.Lira) V.recog = window.Lira.startRecognizer();
+      rec.start(1000);
       V.recording = true; V.t0 = Date.now();
       renderVoiceState(p);
       if (ctx) {
@@ -419,7 +424,9 @@
         if (t) t.textContent = fmtT(sec);
         if (sec >= 90) stopRec();
       }, 250);
-    }).catch(function () {
+    }).catch(function (err) {
+      cleanupStream(); V.recording = false;
+      if (err && (err.name === 'NotFoundError' || err.name === 'NotReadableError')) { V.msg = 'Микрофон табылмады немесе басқа қолданба пайдаланып тұр. Басқа қолданбаларды жауып, қайтадан көріңіз.'; V.msgBad = true; renderVoiceState(p); return; }
       V.msg = 'Микрофонға рұқсат берілмеді. Браузердің сұрауында «Рұқсат ету» батырмасын басыңыз да, қайтадан көріңіз.'; V.msgBad = true; renderVoiceState(p);
     });
   }
@@ -431,8 +438,10 @@
     V.recording = false;
     cleanupStream();
     if (discard) return;
-    V.heard = window.Lira ? window.Lira.stopRecognizer(V.recog) : ''; V.recog = null;
+    V.heard = ''; V.recog = null;
+    if (!V.chunks.length) { V.msg = 'Дауыс жазылмады. Микрофонды тексеріп, қайтадан көріңіз.'; V.msgBad = true; renderVoiceState(p); return; }
     var blob = new Blob(V.chunks, { type: V.mime || 'audio/webm' });
+    V.blob = blob; V.sendMsg = '';
     if (V.url) URL.revokeObjectURL(V.url);
     V.url = URL.createObjectURL(blob);
     V.msg = 'Салыстырып жатырмын…'; V.msgBad = false;
